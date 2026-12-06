@@ -1,6 +1,6 @@
 # Quick Start with Docker Compose
 
-From the repository root, run \`docker build --pull -t docker-openvpn:local .\`.
+From the repository root, run `docker build --pull -t docker-openvpn:local .`.
 
 * Add a service in docker-compose.yml
 

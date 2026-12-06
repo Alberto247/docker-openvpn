@@ -12,10 +12,10 @@ The commands below use the image built from this checkout.
 
 ## Upgrading an existing deployment
 
-Reuse the existing \`/etc/openvpn\` volume so the server keeps its certificate
+Reuse the existing `/etc/openvpn` volume so the server keeps its certificate
 authority, client certificates, revocation list, and client configuration.
 Test the new image with a separate instance before replacing a live server.
-Existing profiles that use legacy compression framing may need \`disable-dco\` on newer clients.
+Existing profiles that use legacy compression framing may need `disable-dco` on newer clients.
 OpenVPN 2.7 can negotiate hybrid key exchange with compatible clients. Confirm
 the negotiated group in the control-channel log before requiring it.
 

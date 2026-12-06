@@ -60,6 +60,6 @@ Finally it will enable the openvpn plugin `openvpn-plugin-auth-pam.so` in server
 
 ## Debug
 
-Test the OpenVPN profile with the exact username passed to \`ovpn_otp_user\`
+Test the OpenVPN profile with the exact username passed to `ovpn_otp_user`
 and a current authenticator code. Check the server logs for the
-\`openvpn-plugin-auth-pam.so\` result.
+`openvpn-plugin-auth-pam.so` result.
