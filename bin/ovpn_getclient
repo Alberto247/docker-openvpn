@@ -86,6 +86,9 @@ tls-auth ta.key 1
 
     if [ -n "$OVPN_CIPHER" ]; then
         echo "cipher $OVPN_CIPHER"
+        # Older clients ignore unrecognized options marked with setenv opt.
+        echo "setenv opt data-ciphers AES-256-GCM:AES-128-GCM:$OVPN_CIPHER"
+        echo "setenv opt data-ciphers-fallback $OVPN_CIPHER"
     fi
 
     if [ -n "$OVPN_AUTH" ]; then
@@ -99,6 +102,9 @@ tls-auth ta.key 1
 
     if [ "$OVPN_COMP_LZO" == "1" ]; then
         echo "comp-lzo"
+    elif [ "$OVPN_COMP_LZO" == "0" ]; then
+        # Select framing before DCO starts instead of relying on the server push.
+        echo "comp-lzo no"
     fi
 
     if [ -n "$OVPN_OTP_AUTH" ]; then

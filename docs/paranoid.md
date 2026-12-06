@@ -5,7 +5,7 @@ As mentioned in the [backup section](/docs/backup.md), there are good reasons to
 
 Execute the following commands. Note that you might want to change the volume `$PWD` or use a data docker container for this.
 
-    docker run --net=none --rm -t -i -v $PWD:/etc/openvpn kylemanna/openvpn ovpn_genconfig -u udp://VPN.SERVERNAME.COM
+    docker run --net=none --rm -t -i -v $PWD:/etc/openvpn docker-openvpn:local ovpn_genconfig -u udp://VPN.SERVERNAME.COM
     docker run --net=none --rm -t -i -v $PWD:/etc/openvpn kylemanna/openvpn ovpn_initpki
     docker run --net=none --rm -t -i -v $PWD:/etc/openvpn kylemanna/openvpn ovpn_copy_server_files
 
@@ -15,14 +15,14 @@ The [`ovpn_copy_server_files`](/bin/ovpn_copy_server_files) script puts all the 
 
 If you want to select the ciphers used by OpenVPN the following parameters of the `ovpn_genconfig` might interest you:
 
-    -T    Encrypt packets with the given cipher algorithm instead of the default one (tls-cipher).
-    -C    A list of allowable TLS ciphers delimited by a colon (cipher).
+    -T    Set the colon-separated list of TLS ciphers (tls-cipher).
+    -C    Add a data-channel cipher and use it as the legacy fallback (cipher).
     -a    Authenticate  packets with HMAC using the given message digest algorithm (auth).
 
 
 The following options have been tested successfully:
 
-    docker run -v $OVPN_DATA:/etc/openvpn --net=none --rm kylemanna/openvpn ovpn_genconfig -C 'AES-256-CBC' -a 'SHA384'
+    docker run -v $OVPN_DATA:/etc/openvpn --net=none --rm docker-openvpn:local ovpn_genconfig -C 'AES-256-CBC' -a 'SHA384'
 
 Changing the `tls-cipher` option seems to be more complicated because some clients (namely NetworkManager in Debian Jessie) seem to have trouble with this. Running `openvpn` manually also did not solve the issue:
 

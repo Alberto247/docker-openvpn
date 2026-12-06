@@ -5,12 +5,13 @@ testAlias+=(
 	[kylemanna/openvpn]='openvpn'
 )
 
+globalTests+=(basic)
+
 imageTests+=(
 	[openvpn]='
 	paranoid
         conf_options
         client
-        basic
         dual-proto
         otp
 	iptables
